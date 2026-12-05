@@ -1,0 +1,58 @@
+PERULANGAN FOR DAN WHILE
+
+Kegunaan perulangan
+- Perulangan menjalankan satu blok kode berulang kali.
+- Contoh pemakaian: menjumlahkan inventori, memeriksa daftar kendaraan, atau menghitung pemain.
+
+`for`
+- Gunakan `for` saat nilai awal, batas, dan perubahan penghitung sudah diketahui.
+```pawn
+for (new i = 0; i < jumlah; i++)
+{
+    // proses indeks i
+}
+```
+- Array berukuran N memiliki indeks 0 sampai N - 1; batas umum adalah `i < sizeof(array)`.
+
+Contoh batas yang salah dan benar
+```pawn
+// Salah: i dapat menjadi sama dengan jumlah elemen.
+for (new i = 0; i <= sizeof(hadiah); i++)
+{
+    printf("%d", hadiah[i]);
+}
+```
+```pawn
+// Benar: indeks terakhir tetap di dalam array.
+for (new i = 0; i < sizeof(hadiah); i++)
+{
+    printf("%d", hadiah[i]);
+}
+```
+
+`while`
+- `while` mengulang selama kondisi benar.
+- Perbarui nilai yang mengendalikan kondisi di dalam blok agar loop dapat berhenti.
+```pawn
+new hitungMundur = 3;
+while (hitungMundur > 0)
+{
+    hitungMundur--;
+}
+```
+
+Beban server
+- Loop pendek dengan batas tetap biasanya aman.
+- Hindari loop tanpa batas atau operasi berat pada callback yang sangat sering dipanggil.
+- Jika memeriksa slot pemain, batasi iterasi dengan `MAX_PLAYERS` dan lakukan pekerjaan seperlunya.
+
+Jebakan umum
+- Memakai `<=` pada batas ukuran array.
+- Penghitung tidak berubah sehingga loop tidak selesai.
+- Mengubah variabel kondisi dengan arah yang keliru.
+- Menjalankan loop besar pada setiap tick.
+- Menggunakan penghitung lokal di luar lingkupnya.
+
+Cara mencoba
+- Compile `03-latihan-perulangan.pwn` dan ketik `/loop`.
+- Ubah rentang, lalu pastikan penghitung bergerak menuju kondisi berhenti.

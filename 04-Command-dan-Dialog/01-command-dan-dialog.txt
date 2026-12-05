@@ -1,0 +1,47 @@
+COMMAND DAN DIALOG
+
+Command dan parsing teks
+- Command adalah pesan chat yang diawali `/`; contoh dasar dapat ditangani lewat `OnPlayerCommandText`.
+- `strcmp` membandingkan command. Parser seperti `sscanf` digunakan untuk membaca argumen; pastikan include dan format parser sesuai library yang terpasang.
+- Validasi jumlah argumen, rentang ID, status koneksi, dan batas nilai sebelum mengubah data.
+
+Contoh input salah dan benar
+```text
+Salah: /givecash abc -500
+Benar: /givecash 1 500
+```
+- Tolak ID yang tidak valid, pemain yang tidak terhubung, dan jumlah nol atau negatif jika command mensyaratkan nominal positif.
+
+Dialog
+- `DIALOG_STYLE_MSGBOX`: pesan dan tombol.
+- `DIALOG_STYLE_INPUT`: teks atau angka.
+- `DIALOG_STYLE_LIST`: daftar pilihan.
+- `DIALOG_STYLE_TABLIST`: daftar berbentuk kolom.
+- `ShowPlayerDialog` menerima player ID, dialog ID, style, judul, isi, serta label tombol kanan dan kiri.
+
+Response dialog
+- Tangani hasil melalui `OnDialogResponse`.
+- Cocokkan `dialogid`; periksa `response` sebelum memakai pilihan atau input.
+- `listitem` adalah indeks pilihan; `inputtext` berisi teks yang dimasukkan atau dipilih.
+- Validasi pemain dan isi input sebelum memberi hadiah, memindahkan pemain, atau menulis data.
+
+Parser angka
+- `strval` mengubah teks angka menjadi integer, tetapi input yang bukan angka perlu ditolak melalui parser/validasi yang sesuai.
+- `strfloat` tersedia pada include tertentu saja; pastikan fungsi memang disediakan oleh versi yang dipakai.
+
+Contoh validasi
+```pawn
+// Pola keputusan: lakukan perubahan hanya sesudah semua syarat lolos.
+if (targetid >= 0 && targetid < MAX_PLAYERS && IsPlayerConnected(targetid) && jumlah > 0)
+{
+    GivePlayerMoney(targetid, jumlah);
+}
+else
+{
+    SendClientMessage(playerid, 0xFF6347FF, "Target atau jumlah tidak valid.");
+}
+```
+
+Cara mencoba
+- Compile `01-latihan-command-dialog.pwn` dan gunakan `/menu`, `/info`, serta `/givecash`.
+- Periksa format pemakaian dan uji input valid maupun tidak valid.

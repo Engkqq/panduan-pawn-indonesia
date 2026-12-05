@@ -1,0 +1,56 @@
+ARRAY DAN ENUM
+
+Array
+- Array menyimpan beberapa nilai di bawah satu nama dan diakses dengan indeks.
+- Indeks dimulai dari 0. Array berukuran tiga memiliki indeks valid 0, 1, dan 2.
+- `sizeof` memberi ukuran array saat compile.
+```pawn
+for (new i = 0; i < sizeof(hadiah); i++)
+{
+    // gunakan hadiah[i]
+}
+```
+
+Contoh akses salah dan benar
+```pawn
+// Salah untuk array berukuran 3: indeks 3 berada di luar batas.
+new hadiah[3] = {100, 250, 500};
+new bonus = hadiah[3];
+```
+```pawn
+// Benar: indeks terakhir adalah sizeof(hadiah) - 1.
+new hadiah[3] = {100, 250, 500};
+new bonus = hadiah[sizeof(hadiah) - 1];
+```
+
+Array pemain
+- Array pemain umumnya menggunakan `playerid` sebagai indeks.
+- Periksa ID berada dalam rentang yang valid dan pemain masih terhubung sebelum memakai datanya.
+- Inisialisasi data saat `OnPlayerConnect`; bersihkan data sementara saat `OnPlayerDisconnect`.
+
+Enum
+- `enum` memberi nama pada sekumpulan field yang berkaitan dan membantu keterbacaan array.
+- Enum Pawn mendefinisikan susunan indeks; enum bukan tabel database dan tidak menyimpan data secara permanen.
+```pawn
+enum E_PLAYER_DATA
+{
+    pMoney,
+    pLevel,
+    Float:pHealth
+}
+new PlayerData[MAX_PLAYERS][E_PLAYER_DATA];
+PlayerData[playerid][pMoney] = 1000;
+```
+- Gunakan tag yang cocok, misalnya `Float:` untuk health desimal.
+
+Jebakan umum
+- Mengakses indeks sama dengan ukuran array.
+- Memakai nilai sebelum diinisialisasi.
+- Menggunakan `playerid` yang tidak valid atau sudah disconnect.
+- Mengira enum otomatis menyimpan data ke database.
+- Mengubah urutan field enum tanpa mengecek seluruh pemakainya.
+- Membuat array sangat besar tanpa alasan.
+
+Cara mencoba
+- Compile `04-latihan-array-enum.pwn`, masuk server, lalu ketik `/data`.
+- Ubah hadiah atau nilai awal untuk melihat hasilnya.

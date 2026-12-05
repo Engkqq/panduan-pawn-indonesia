@@ -1,0 +1,51 @@
+PERSIAPAN EDITOR, COMPILER, DAN SERVER
+
+Tujuan
+- Compiler menerjemahkan source `.pwn` menjadi `.amx` yang dimuat server.
+- Editor membantu menulis source; editor sendiri bukan compiler.
+- Pakai compiler dan include dari paket server yang sama agar deklarasi native dan callback cocok.
+
+Struktur server
+- `gamemodes`: source gamemode dan hasil compile `.amx`.
+- `filterscripts`: skrip tambahan yang dimuat terpisah.
+- `pawno/include`: include yang digunakan compiler.
+- `plugins`: plugin server beserta dependensinya.
+- `server.cfg` atau `config.json`: konfigurasi, bergantung paket server.
+- Nama dan susunan folder dapat berbeda antar paket. Periksa dokumentasi paket sebelum menyalin konfigurasi.
+
+Compile
+- Pawno: buka source `.pwn`, pilih compile, lalu periksa hasil dan pesan compiler.
+- Command line: gunakan include path yang benar dan opsi yang didukung versi compiler terpasang.
+- VS Code: task compile harus menunjuk executable compiler dan include yang sesuai; ekstensi editor tidak menjamin compile berhasil.
+
+Contoh kesalahan konfigurasi
+```text
+Error: compiler tidak menemukan a_samp.inc
+Kemungkinan penyebab: include path tidak mengarah ke folder include paket server.
+```
+
+Perbaikan
+- Arahkan compiler ke direktori include yang sesuai.
+- Jika API berbeda, gunakan include yang cocok dengan target server; jangan menyalin deklarasi native secara manual untuk membungkam error.
+
+Menjalankan server
+- Pilih nama gamemode sesuai nama file `.amx`, tanpa ekstensi.
+- Pastikan port, plugin, dan konfigurasi mengikuti server package.
+- Jalankan server dari working directory yang benar agar path relatif tetap berlaku.
+
+Tes compile pertama
+- Compile `01-tes-compile.pwn` menggunakan include server yang sesuai.
+- Hasil yang diharapkan: `0 errors` dan `0 warnings`.
+- Setelah `.amx` terbentuk, atur gamemode pada konfigurasi dan periksa log startup.
+
+Jebakan umum
+- Include tidak ditemukan karena path salah atau versi tidak cocok.
+- Server mencari `.amx` di folder yang berbeda dari lokasi output compiler.
+- Nama gamemode masih menunjuk file lama.
+- Plugin terdaftar tetapi file atau dependensinya tidak tersedia.
+- Source diedit tetapi belum di-compile ulang.
+- Server dijalankan dari direktori kerja yang keliru.
+
+Sebelum melanjutkan
+- Pastikan compiler menghasilkan `.amx`, server memuat gamemode, dan console dapat dibaca.
+- Simpan salinan source sebelum perubahan besar.

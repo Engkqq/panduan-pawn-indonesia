@@ -1,0 +1,64 @@
+OPERATOR DAN PERCABANGAN
+
+Operator aritmetika
+- `+`, `-`, `*`, dan `/` melakukan operasi dasar; `%` mengambil sisa pembagian integer.
+- Pembagian dua integer menghasilkan perhitungan integer. Gunakan Float untuk hasil pecahan dan jangan membagi dengan nol.
+- Contoh server: saldo baru = saldo saat ini dikurangi harga barang.
+
+Operator perbandingan
+- `==`, `!=`, `>`, `<`, `>=`, dan `<=` membandingkan nilai.
+- Hasil perbandingan dapat digunakan sebagai kondisi, misalnya `uang >= harga`.
+- `=` memberi nilai; `==` membandingkan.
+
+Contoh salah dan benar
+```pawn
+// Salah: assignment dipakai sebagai kondisi, bukan perbandingan.
+if (saldo = harga)
+{
+    // ...
+}
+```
+```pawn
+// Benar: bandingkan nilai.
+if (saldo == harga)
+{
+    // ...
+}
+```
+
+Operator logika
+- `&&` mensyaratkan kedua kondisi benar; `||` cukup salah satu benar; `!` membalik kondisi.
+- Contoh akses: `sudahLogin && levelAdmin > 0`.
+- Letakkan semua syarat akses penting dalam kondisi yang sama dan jangan mengandalkan nilai input yang belum divalidasi.
+
+Percabangan `if`, `else if`, `else`
+- `if` menangani kondisi pertama, `else if` memeriksa alternatif, dan `else` menangani sisanya.
+- Susun kondisi spesifik lebih dahulu. Kondisi umum yang terlalu awal dapat membuat cabang berikutnya tidak pernah tercapai.
+
+Percabangan `switch`
+- Gunakan `switch` untuk satu nilai dengan beberapa pilihan tetap, seperti level akses atau status menu.
+- `default` menangani nilai di luar pilihan yang dikenal.
+- Gunakan kurung kurawal dan indentasi konsisten untuk blok `case` yang berisi beberapa pernyataan.
+
+Contoh cabang
+```pawn
+if (saldo >= harga && level >= 1)
+{
+    // pembelian memenuhi syarat
+}
+else
+{
+    // tolak atau jelaskan syarat yang belum terpenuhi
+}
+```
+
+Jebakan umum
+- Menggunakan `=` ketika maksudnya membandingkan dengan `==`.
+- Membagi dengan nol atau mengabaikan sifat integer division.
+- Mencampur Float dan integer tanpa konversi yang jelas.
+- Meletakkan pemeriksaan keamanan pada cabang yang tidak selalu dieksekusi.
+- Mengabaikan urutan kondisi.
+
+Cara mencoba
+- Compile `02-latihan-operator-percabangan.pwn` dan gunakan `/cekoperator`.
+- Ubah saldo, harga, dan level untuk menguji cabang berbeda.

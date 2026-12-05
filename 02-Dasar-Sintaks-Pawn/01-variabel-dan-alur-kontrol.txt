@@ -1,0 +1,67 @@
+VARIABEL DAN TIPE DATA
+
+Tujuan
+- Variabel menyimpan nilai yang dipakai skrip selama server berjalan, seperti uang, level, status login, posisi, dan nama pemain.
+- Variabel hanya ada di memori; simpan ke file atau database jika data harus bertahan setelah restart.
+
+Integer
+- Gunakan integer untuk bilangan bulat seperti uang, level, skor, jumlah item, dan ID.
+```pawn
+new uang = 2500;
+new level = 3;
+```
+- Integer tidak menyimpan pecahan. Untuk koordinat, health, atau nilai desimal, gunakan `Float:`.
+
+Float
+- Pawn menandai nilai desimal dengan tag `Float:`.
+```pawn
+new Float:x = 1958.3783;
+new Float:health = 87.5;
+```
+- Konversi integer ke Float dengan `float(nilai)`; konversi Float ke integer dilakukan secara eksplisit, misalnya `floatround(nilai)` jika pembulatan memang sesuai.
+
+Boolean
+- `bool:` menyimpan `true` atau `false` untuk status seperti login atau pintu terkunci.
+```pawn
+new bool:sudahLogin = false;
+if (sudahLogin)
+{
+    // jalankan alur untuk pemain yang sudah login
+}
+```
+- Periksa nilai bool langsung; hindari menyamarkan status sebagai angka tanpa makna.
+
+String dan buffer
+- String Pawn disimpan sebagai array karakter berakhiran nol.
+```pawn
+new nama[MAX_PLAYER_NAME];
+GetPlayerName(playerid, nama, sizeof(nama));
+```
+- Pastikan buffer cukup untuk isi dan karakter terminator. Untuk menggabungkan nilai, gunakan `format()` dengan specifier yang sesuai: `%d`, `%f`, atau `%s`.
+
+Lingkup dan data pemain
+- Variabel lokal hanya berlaku di fungsi tempat variabel itu dideklarasikan.
+- Data yang berbeda untuk setiap pemain biasanya disimpan dalam array berindeks `playerid`.
+- Inisialisasi nilai saat pemain masuk dan bersihkan nilai yang relevan saat disconnect.
+
+Contoh tipe tidak cocok
+```pawn
+// Salah: integer tidak menyimpan pecahan.
+new health = 87.5;
+```
+```pawn
+// Benar:
+new Float:health = 87.5;
+```
+
+Jebakan umum
+- Lupa tag `Float:` pada angka desimal.
+- Memakai integer untuk koordinat atau health yang perlu pecahan.
+- Membuat buffer terlalu kecil.
+- Menggunakan satu variabel global untuk status yang seharusnya berbeda per pemain.
+- Membaca data pemain tanpa memastikan ID valid dan pemain masih terhubung.
+- Mengira variabel otomatis tersimpan setelah relog.
+
+Cara mencoba
+- Compile `01-latihan-dasar.pwn`, jalankan gamemode, lalu ketik `/status`.
+- Ubah nilai awal pada `OnPlayerConnect`, compile ulang, dan amati hasilnya.

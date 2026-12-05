@@ -1,0 +1,46 @@
+DATABASE MYSQL DASAR
+
+Alur koneksi
+- Plugin MySQL menghubungkan gamemode dengan database. Konfigurasi biasanya memuat host, database, username, password, dan opsi pool sesuai versi plugin.
+- Tangani kegagalan koneksi dan query melalui callback/error handler yang disediakan plugin.
+- Simpan kredensial di konfigurasi lokal yang tidak dipublikasikan. Nilai pada latihan hanyalah placeholder.
+
+Tabel akun
+- Contoh schema ada di `players.sql`.
+- Pilih engine yang menyimpan data secara permanen; pastikan collation dan aturan kesetaraan nama sesuai kebijakan server.
+- Nama pemain sebaiknya memiliki unique constraint agar tidak membuat akun ganda.
+
+Query dasar
+```sql
+SELECT money, score FROM players WHERE name = 'NamaPemain';
+INSERT INTO players (name, money, score) VALUES ('NamaPemain', 0, 0);
+UPDATE players SET money = 1000, score = 5 WHERE name = 'NamaPemain';
+```
+- Query `UPDATE`/`DELETE` perlu kondisi yang benar agar tidak mengubah seluruh baris.
+- Query asynchronous umumnya lebih sesuai untuk gamemode aktif agar server tidak menunggu database secara blocking.
+
+Input dan escaping
+- Jangan gabungkan input pemain mentah ke SQL.
+- Gunakan parameterisasi atau escaping yang didukung plugin, seperti placeholder `%e` pada API yang mendukungnya.
+- Pastikan ukuran query buffer cukup dan tangani kegagalan query.
+
+Cache
+- Hasil `SELECT` asynchronous diproses dalam callback hasil.
+- Ambil kolom dengan fungsi cache yang sesuai tipe dan versi plugin.
+- Lepas cache setelah selesai jika API/plugin mensyaratkannya; jangan memakai cache setelah dibuang.
+
+Contoh query raw dan aman
+```pawn
+// Salah: input langsung membentuk SQL dan dapat merusak query.
+format(query, sizeof(query), "SELECT money FROM players WHERE name = '%s'", nama);
+```
+```pawn
+// Benar pada API yang mendukung format escape %e:
+mysql_format(gDatabase, query, sizeof(query),
+    "SELECT money FROM players WHERE name = '%e'", nama);
+```
+
+Cara mencoba
+- Siapkan MySQL/MariaDB lokal, jalankan schema `players.sql`, dan pasang plugin/include yang cocok.
+- Compile `01-latihan-mysql.pwn`, lalu coba `/dbload` dan `/dbsave`.
+- Gunakan akun/database lokal; jangan gunakan atau commit password produksi.

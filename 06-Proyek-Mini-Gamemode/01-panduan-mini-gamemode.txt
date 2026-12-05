@@ -1,0 +1,35 @@
+MINI GAMEMODE: LATIHAN TERPADU
+
+Isi proyek
+- `01-mini-gamemode.pwn` menggabungkan konsep Pawn dasar, callback, command, dialog, array, timer, kendaraan, dan object.
+- Latihan tidak memakai plugin eksternal; tetap gunakan server package dan include yang kompatibel.
+
+Data pemain
+- `enum E_PLAYER_DATA` memberi nama field, sedangkan array berindeks `playerid` menyimpan data di memori.
+- Inisialisasi data saat connect dan batalkan timer saat disconnect.
+- Data contoh tidak bertahan setelah relog atau restart; gunakan penyimpanan file/database untuk persistensi.
+
+Callback
+- `OnGameModeInit` menyiapkan nama gamemode, spawn, kendaraan, dan object.
+- Callback connect, spawn, disconnect, command, dan dialog mengatur interaksi pemain.
+- Periksa signature callback sesuai include yang digunakan.
+
+Command dan dialog
+- `/help` menampilkan dialog; `/heal` memulihkan health; `/saldo` menampilkan saldo latihan; `/bonus` menjalankan timer.
+- Cocokkan `dialogid` pada `OnDialogResponse` sebelum memproses response.
+- Validasi pemain dan state sebelum mengubah data; batalkan timer terkait saat pemain keluar.
+
+Kendaraan dan object
+- `AddStaticVehicle` membuat kendaraan saat gamemode dimulai.
+- `CreateObject` membuat object server-side.
+- Koordinat dan rotasi memakai Float.
+
+Cara menjalankan
+- Letakkan source di folder gamemodes, compile dengan compiler/include yang sesuai, lalu atur nama `.amx` pada konfigurasi.
+- Jalankan server dan coba `/help`, `/heal`, `/saldo`, serta `/bonus`.
+- Periksa server console untuk pesan inisialisasi dan error runtime.
+
+Batasan latihan
+- Saldo bukan sistem ekonomi produksi.
+- Contoh tidak menyediakan autentikasi, penyimpanan permanen, pembatasan command admin, atau perlindungan ekonomi lengkap.
+- Jangan deploy sebagai fitur produksi tanpa validasi, otorisasi, logging, dan pengujian yang sesuai.

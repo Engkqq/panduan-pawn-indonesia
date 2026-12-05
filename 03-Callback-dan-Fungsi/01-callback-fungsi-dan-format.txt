@@ -1,0 +1,51 @@
+CALLBACK, FUNGSI, DAN FORMAT TEKS
+
+Callback dan native
+- Callback dipanggil server ketika event tertentu terjadi. Contoh: `OnPlayerConnect` saat pemain masuk dan `OnPlayerSpawn` setelah pemain spawn.
+- Nama, parameter, dan perilaku callback harus sesuai API/server package yang dipakai.
+- Native adalah fungsi bawaan server atau include, misalnya `SendClientMessage`, `SetPlayerPos`, `SetPlayerHealth`, dan `GetPlayerName`.
+- Jangan panggil callback server secara manual; buat helper jika perlu menjalankan logika yang sama.
+
+Fungsi kustom
+- Fungsi kustom mengelompokkan logika yang dipakai berulang.
+- `stock` cocok untuk helper yang dipanggil langsung oleh skrip.
+- Fungsi yang dipanggil timer atau sistem callback perlu dideklarasikan sesuai kebutuhan API, umumnya `forward` dan `public`.
+```pawn
+forward NamaFungsi(playerid);
+public NamaFungsi(playerid)
+{
+    return 1;
+}
+```
+
+Contoh signature salah dan benar
+```pawn
+// Salah: argumen callback tidak cocok dengan deklarasi API.
+public OnPlayerDisconnect(playerid)
+{
+    return 1;
+}
+```
+```pawn
+// Benar untuk API yang mendeklarasikan reason:
+public OnPlayerDisconnect(playerid, reason)
+{
+    return 1;
+}
+```
+- Ikuti include yang benar-benar digunakan; jangan menyalin signature dari versi API lain.
+
+`format()` dan string
+- `format()` menggabungkan teks dan nilai ke buffer.
+- `%d` untuk integer, `%f` untuk Float, `%s` untuk string; `%.1f` membatasi tampilan Float ke satu angka desimal.
+- Pastikan ukuran buffer cukup. Buffer terlalu kecil dapat memotong hasil.
+
+Callback untuk dicoba
+- `01-latihan-callback.pwn` menunjukkan `OnPlayerConnect`, `OnPlayerSpawn`, `OnPlayerDeath`, dan `OnPlayerText`.
+- Uji `/info`, lalu periksa chat dan console.
+
+Jebakan umum
+- Salah eja nama callback atau jumlah parameternya tidak cocok.
+- Menganggap semua callback memiliki return behavior yang sama.
+- Buffer format terlalu kecil atau specifier tidak sesuai tipe.
+- Memakai ID pemain tanpa validasi koneksi.

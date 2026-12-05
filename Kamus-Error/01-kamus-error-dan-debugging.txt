@@ -1,0 +1,111 @@
+KAMUS ERROR, WARNING, DAN DEBUGGING
+
+Cara membaca hasil compile
+- Compiler Pawn menampilkan pesan beserta file dan nomor baris.
+- Mulai dari error pertama; error berikutnya sering merupakan efek lanjutan.
+- Perbaiki satu penyebab, compile ulang, lalu baca pesan terbaru.
+
+undefined symbol
+- Penjelasan: nama variabel, fungsi, konstanta, atau tag tidak dikenal.
+- Penyebab umum: salah eja, deklarasi/include belum dimuat, atau API tidak menyediakan nama tersebut.
+- Contoh kode error:
+```pawn
+#include <a_samp>
+public OnGameModeInit()
+{
+    SetModeText("Contoh");
+    return 1;
+}
+```
+- Contoh kode benar:
+```pawn
+#include <a_samp>
+public OnGameModeInit()
+{
+    SetGameModeText("Contoh");
+    return 1;
+}
+```
+
+number of arguments does not match definition
+- Penjelasan: jumlah argumen pemanggilan fungsi tidak sesuai deklarasi.
+- Penyebab umum: parameter kurang/berlebih atau signature dari include berbeda.
+- Contoh kode error:
+```pawn
+SendClientMessageToAll();
+```
+- Contoh kode benar:
+```pawn
+SendClientMessageToAll(0xFFFFFFFF, "Server aktif.");
+```
+- Cocokkan urutan dan tipe parameter dengan include versi yang digunakan.
+
+loose indentation
+- Penjelasan: indentasi tidak konsisten dengan struktur blok yang dibaca compiler.
+- Penyebab umum: kurung kurawal atau penulisan blok tidak konsisten; warning kadang mengungkap struktur yang membingungkan.
+- Contoh kode error:
+```pawn
+if (kondisi)
+SendClientMessage(playerid, 0xFFFFFFFF, "Aktif.");
+```
+- Contoh kode benar:
+```pawn
+if (kondisi)
+{
+    SendClientMessage(playerid, 0xFFFFFFFF, "Aktif.");
+}
+```
+
+array index out of bounds
+- Penjelasan: kode membaca atau menulis indeks di luar batas array.
+- Penyebab umum: indeks dimulai dari 0; array berukuran N hanya memiliki indeks 0 sampai N - 1.
+- Contoh kode error:
+```pawn
+new Nilai[3] = {10, 20, 30};
+printf("Nilai: %d", Nilai[3]);
+```
+- Contoh kode benar:
+```pawn
+new Nilai[3] = {10, 20, 30};
+for (new i = 0; i < sizeof(Nilai); i++)
+{
+    printf("Nilai[%d]: %d", i, Nilai[i]);
+}
+```
+
+Tag mismatch dan Float
+- Penjelasan: nilai dengan tag/tipe tidak cocok digunakan pada operasi atau parameter.
+- Penyebab umum: Float diberikan ke parameter integer tanpa konversi yang sesuai.
+- Contoh kode error:
+```pawn
+new Float:jarak = 12.5;
+GivePlayerMoney(playerid, jarak);
+```
+- Contoh kode benar:
+```pawn
+new uang = floatround(12.5);
+GivePlayerMoney(playerid, uang);
+```
+- Jangan menghapus tag hanya untuk menyembunyikan warning; pastikan konversi sesuai maksud.
+
+Debugging dengan printf
+- Penjelasan: `printf` menulis pesan ke server console dan membantu melacak nilai saat skrip berjalan.
+- Catat nilai di sekitar alur yang dicurigai, misalnya playerid, nama, uang, health, status login, atau hasil query.
+- Contoh:
+```pawn
+printf("[DEBUG] playerid=%d uang=%d", playerid, GetPlayerMoney(playerid));
+```
+- Contoh lengkap command `/debug` ada di `01-debugging.pwn`. Hapus atau batasi log sensitif dan debug berulang di server produksi.
+
+Urutan pemeriksaan bug
+- Catat langkah yang menimbulkan bug.
+- Periksa error dan warning mulai dari pesan pertama.
+- Tambahkan log pada titik yang relevan.
+- Pastikan ID, indeks array, tipe data, dan status koneksi valid.
+- Uji setiap perubahan secara terpisah.
+
+Jebakan umum
+- Menonaktifkan warning tanpa memahami penyebab.
+- Memperbaiki baris terakhir, bukan akar masalah yang lebih awal.
+- Menulis password atau data sensitif ke log.
+- Membiarkan debug spam aktif pada callback yang sering dipanggil.
